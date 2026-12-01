@@ -727,6 +727,59 @@ elif page == "Patient Assessment":
                     use_container_width=True,
                     hide_index=True
                 )
+                                # Automatically summarize the strongest SHAP contributions
+
+                st.markdown("#### Automatic Patient Explanation")
+
+                positive_features = top_features[
+                    top_features["SHAP Value"] > 0
+                ]
+
+                negative_features = top_features[
+                    top_features["SHAP Value"] < 0
+                ]
+
+                if not positive_features.empty:
+
+                    strongest_positive = positive_features.loc[
+                        positive_features["SHAP Value"].idxmax()
+                    ]
+
+                    positive_name = (
+                        strongest_positive["Feature"]
+                        .replace("numerical__", "")
+                    )
+
+                    st.write(
+                        f"**Strongest factor pushing the prediction "
+                        f"towards Died:** {positive_name} "
+                        f"(SHAP value: "
+                        f"{strongest_positive['SHAP Value']:.6f})"
+                    )
+
+                if not negative_features.empty:
+
+                    strongest_negative = negative_features.loc[
+                        negative_features["SHAP Value"].idxmin()
+                    ]
+
+                    negative_name = (
+                        strongest_negative["Feature"]
+                        .replace("numerical__", "")
+                    )
+
+                    st.write(
+                        f"**Strongest factor pushing the prediction "
+                        f"towards Survived:** {negative_name} "
+                        f"(SHAP value: "
+                        f"{strongest_negative['SHAP Value']:.6f})"
+                    )
+
+                st.caption(
+                    "This interpretation describes the model's "
+                    "feature contributions. It is not a clinical "
+                    "assessment or a causal explanation."
+                )
 
                 st.markdown("#### Feature Contribution Chart")
 
