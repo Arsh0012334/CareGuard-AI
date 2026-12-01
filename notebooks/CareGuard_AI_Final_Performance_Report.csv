@@ -1,0 +1,15 @@
+Metric,Value
+Project,CareGuard AI
+Selected Model,Random Forest Classifier
+Number of Trees,300
+Training Samples,3200
+Testing Samples,800
+Original Features,152
+Processed Features,156
+Selected Threshold,0.25
+Accuracy,0.6225
+Precision,0.26184538653366585
+Recall,0.9459459459459459
+F1 Score,0.41015625
+ROC AUC,0.8501026425554726
+Average Precision,0.47987880473769606

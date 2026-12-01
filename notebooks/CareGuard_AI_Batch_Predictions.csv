@@ -1,0 +1,11 @@
+Patient_Index,Mortality_Probability,Predicted_Outcome,Actual_Outcome,Prediction_Correct
+257,0.03113888888888889,Survived,Survived,True
+816,0.4845822140822141,Died,Survived,False
+878,0.3903664021164021,Died,Died,True
+3448,0.5392912087912088,Died,Survived,False
+1127,0.11077645502645503,Survived,Survived,True
+2379,0.3585607263107262,Died,Survived,False
+102,0.45088492063492036,Died,Survived,False
+656,0.15480555555555553,Survived,Survived,True
+1136,0.24407936507936503,Survived,Survived,True
+587,0.07791269841269842,Survived,Survived,True
